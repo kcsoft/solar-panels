@@ -1,0 +1,1163 @@
+/* ==========================================================================
+   SolarOpt — Dark CAD / Engineering Studio Theme
+   ========================================================================== */
+
+:root {
+  --bg-app: #0b0f17;
+  --bg-surface: #111827;
+  --bg-elevated: #182234;
+  --bg-input: #0f1623;
+  --border: #243045;
+  --border-subtle: #1c2638;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+
+  --sidebar-width: 320px;
+  --topbar-height: 50px;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-glow: rgba(2, 132, 199, 0.2);
+  --danger-bg: rgba(239, 68, 68, 0.1);
+}
+
+.hidden {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Top Toolbar */
+.topbar {
+  height: var(--topbar-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.topbar-left,
+.topbar-right,
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.icon-btn,
+.toggle-btn,
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+
+.icon-btn {
+  width: 30px;
+  padding: 0;
+}
+
+.icon-btn svg,
+.toggle-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn:hover:not(:disabled),
+.toggle-btn:hover,
+.text-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toggle-btn.active {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.toolbar-select {
+  height: 30px;
+  padding: 0 7px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.toolbar-select:hover,
+.toolbar-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.zoom-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 42px;
+  text-align: center;
+}
+
+.file-label {
+  user-select: none;
+}
+
+.danger-ghost:hover {
+  color: var(--danger) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  background: var(--danger-bg) !important;
+}
+
+/* Main Workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+/* Canvas Stage */
+.canvas-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #111927 0%, #0a0f18 100%);
+  user-select: none;
+}
+
+.editor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: default;
+}
+
+.editor-svg.panning {
+  cursor: grabbing;
+}
+
+/* SVG Elements Styling */
+.grid-line-minor {
+  stroke: #1e293b;
+  stroke-opacity: 0.45;
+}
+
+.grid-line-major {
+  stroke: #263449;
+  stroke-opacity: 0.85;
+}
+
+.grid-axis {
+  stroke: #334155;
+  stroke-opacity: 0.9;
+}
+
+.roof-fill {
+  fill: url(#roof-tiles);
+  filter: url(#roof-shadow);
+}
+
+.roof-ambient-overlay {
+  fill: url(#roof-ambient);
+  pointer-events: none;
+}
+
+.roof-fascia {
+  stroke: #1c1412;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+}
+
+.roof-edge {
+  stroke: #94a3b8;
+  stroke-opacity: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.roof-edge-hit {
+  stroke: transparent;
+  fill: none;
+  cursor: pointer;
+}
+
+.setback-line {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Vertex Nodes */
+.vertex-group {
+  cursor: grab;
+}
+
+.vertex-group:active {
+  cursor: grabbing;
+}
+
+.vertex-halo {
+  fill: rgba(56, 189, 248, 0.18);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.vertex-group:hover .vertex-halo,
+.vertex-group.selected .vertex-halo {
+  opacity: 1;
+}
+
+.vertex-dot {
+  fill: #0f172a;
+  stroke: #38bdf8;
+  transition: fill 0.12s ease;
+}
+
+.vertex-group:hover .vertex-dot {
+  fill: #38bdf8;
+}
+
+.vertex-group.selected .vertex-dot {
+  fill: #f59e0b;
+  stroke: #fef3c7;
+}
+
+/* Mid-segment Split (+) Button */
+.split-btn-group {
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.split-btn-group.visible,
+.split-btn-group:hover {
+  opacity: 1;
+}
+
+.split-btn-circle {
+  fill: #0ea5e9;
+  stroke: #e0f2fe;
+}
+
+.split-btn-group:hover .split-btn-circle {
+  fill: #38bdf8;
+}
+
+.split-btn-plus {
+  stroke: #0b1120;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* Segment Length Labels */
+.seg-label-group {
+  cursor: pointer;
+}
+
+.seg-label-bg {
+  fill: #0f172a;
+  fill-opacity: 0.9;
+  stroke: #334155;
+}
+
+.seg-label-group:hover .seg-label-bg {
+  stroke: #38bdf8;
+  fill: #162235;
+}
+
+.seg-label-text {
+  fill: #e2e8f0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Solar Panels */
+.solar-panel-group {
+  cursor: grab;
+}
+
+.solar-panel-group:active {
+  cursor: grabbing;
+}
+
+.solar-panel-frame {
+  fill: url(#panel-frame-grad);
+  stroke: #475569;
+}
+
+.solar-panel-group:hover .solar-panel-frame {
+  stroke: #38bdf8;
+}
+
+.solar-panel-group.selected .solar-panel-frame {
+  fill: #f59e0b;
+  stroke: #fef08a;
+}
+
+.solar-panel-group.invalid .solar-panel-frame {
+  fill: #dc2626;
+  stroke: #fca5a5;
+}
+
+.solar-panel-body {
+  fill: url(#panel-grad);
+  stroke: #1e293b;
+}
+
+.solar-panel-group.selected .solar-panel-body {
+  fill: url(#panel-grad-selected);
+}
+
+.solar-panel-group.invalid .solar-panel-body {
+  fill: url(#panel-grad-invalid);
+}
+
+.solar-panel-cells {
+  stroke: rgba(226, 232, 240, 0.32);
+  fill: none;
+  pointer-events: none;
+}
+
+.solar-panel-busbars {
+  stroke: rgba(148, 163, 184, 0.18);
+  fill: none;
+  pointer-events: none;
+}
+
+.solar-panel-midbar {
+  stroke: rgba(226, 232, 240, 0.5);
+  fill: none;
+  pointer-events: none;
+}
+
+.solar-panel-diamonds {
+  fill: rgba(226, 232, 240, 0.42);
+  pointer-events: none;
+}
+
+.solar-panel-sheen {
+  fill: url(#panel-sheen);
+  pointer-events: none;
+}
+
+.solar-panel-group.invalid .solar-panel-cells {
+  stroke: rgba(254, 202, 202, 0.32);
+}
+
+.solar-panel-group.invalid .solar-panel-diamonds {
+  fill: rgba(254, 202, 202, 0.38);
+}
+
+.snap-guide-line {
+  stroke: #f59e0b;
+  stroke-opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Triangle Height (Altitude) Guide */
+.altitude-line {
+  stroke: #10b981;
+  stroke-opacity: 0.9;
+  pointer-events: none;
+}
+
+.altitude-ext-line {
+  stroke: #64748b;
+  stroke-opacity: 0.7;
+  pointer-events: none;
+}
+
+.altitude-right-angle {
+  fill: none;
+  stroke: #10b981;
+  stroke-opacity: 0.9;
+  pointer-events: none;
+}
+
+.altitude-label-bg {
+  fill: #064e3b;
+  fill-opacity: 0.94;
+  stroke: #10b981;
+  pointer-events: none;
+}
+
+.altitude-label-text {
+  fill: #d1fae5;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Length Popover */
+.length-popover {
+  position: absolute;
+  z-index: 30;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.length-popover.hidden {
+  display: none;
+}
+
+.length-popover label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.length-popover-row {
+  display: flex;
+  gap: 6px;
+}
+
+.length-popover input {
+  width: 95px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 5px 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.length-popover input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Canvas HUD */
+.canvas-hud {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-coords {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+}
+
+.hud-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+}
+
+.hud-hints strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Toast */
+.toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 40;
+  transition: opacity 0.2s ease;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+/* Right Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-header h2 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.section-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Stats Grid */
+.stats-section {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-card.accent {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(24, 34, 52, 0.9));
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-value .unit {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.stat-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-sub.warn {
+  color: var(--danger);
+}
+
+/* Form Elements */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.value-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.field input[type="number"],
+.field select {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  transition: border-color 0.12s ease;
+}
+
+.field select {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+}
+
+.chip-btn {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* Action Buttons */
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.12s ease;
+}
+
+.btn-primary svg,
+.btn-secondary svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+.btn-lg {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: #1f2c42;
+}
+
+.btn-secondary.danger-text {
+  color: #fca5a5;
+}
+
+.btn-secondary.danger-text:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: var(--danger-bg);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+}
+
+/* Selection Inspector */
+.empty-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.selection-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selection-controls.hidden {
+  display: none;
+}
+
+.selection-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Light Theme Canvas & UI Overrides
+   ========================================================================== */
+
+[data-theme="light"] .canvas-stage {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+}
+
+[data-theme="light"] .grid-line-minor {
+  stroke: #e2e8f0;
+  stroke-opacity: 0.9;
+}
+
+[data-theme="light"] .grid-line-major {
+  stroke: #cbd5e1;
+  stroke-opacity: 0.95;
+}
+
+[data-theme="light"] .grid-axis {
+  stroke: #94a3b8;
+  stroke-opacity: 0.9;
+}
+
+[data-theme="light"] .roof-fascia {
+  stroke: #334155;
+}
+
+[data-theme="light"] .roof-edge {
+  stroke: #475569;
+}
+
+[data-theme="light"] .setback-line {
+  stroke: #d97706;
+  stroke-opacity: 0.85;
+}
+
+[data-theme="light"] .vertex-dot {
+  fill: #ffffff;
+  stroke: #0284c7;
+}
+
+[data-theme="light"] .vertex-group:hover .vertex-dot {
+  fill: #0284c7;
+}
+
+[data-theme="light"] .vertex-group.selected .vertex-dot {
+  fill: #f59e0b;
+  stroke: #78350f;
+}
+
+[data-theme="light"] .seg-label-bg {
+  fill: #ffffff;
+  fill-opacity: 0.95;
+  stroke: #94a3b8;
+}
+
+[data-theme="light"] .seg-label-group:hover .seg-label-bg {
+  fill: #f0f9ff;
+  stroke: #0284c7;
+}
+
+[data-theme="light"] .seg-label-text {
+  fill: #0f172a;
+}
+
+[data-theme="light"] .hud-coords,
+[data-theme="light"] .hud-hints {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .hud-hints strong {
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .stats-section {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .stat-card.accent {
+  border-color: rgba(2, 132, 199, 0.4);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), #ffffff);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+[data-theme="light"] .btn-secondary.danger-text,
+[data-theme="light"] .btn-danger {
+  color: #dc2626;
+}
+
+[data-theme="light"] .btn-danger:hover {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+[data-theme="light"] .altitude-label-bg {
+  fill: #ecfdf5;
+  stroke: #059669;
+}
+
+[data-theme="light"] .altitude-label-text {
+  fill: #065f46;
+}
+
+/* ==========================================================================
+   Print Styles — Print Only the Roof Canvas in Light Colors / White Background
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .topbar,
+  .sidebar,
+  .canvas-hud,
+  .length-popover,
+  .toast,
+  .split-btn-group,
+  .vertex-halo {
+    display: none !important;
+  }
+
+  .app-shell,
+  .workspace,
+  .canvas-stage {
+    display: block !important;
+    background: #ffffff !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-svg {
+    background: #ffffff !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Clean black-on-white architectural wireframe lines for print (no color fills) */
+  .grid-line-minor {
+    stroke: #e2e8f0 !important;
+    stroke-opacity: 0.65 !important;
+  }
+
+  .grid-line-major {
+    stroke: #cbd5e1 !important;
+    stroke-opacity: 0.85 !important;
+  }
+
+  .grid-axis {
+    stroke: #94a3b8 !important;
+    stroke-opacity: 0.85 !important;
+  }
+
+  .roof-fill {
+    fill: none !important;
+    filter: none !important;
+  }
+
+  .roof-ambient-overlay,
+  .roof-fascia {
+    display: none !important;
+  }
+
+  .roof-edge {
+    stroke: #0f172a !important;
+    stroke-opacity: 1 !important;
+  }
+
+  .setback-line {
+    stroke: #64748b !important;
+    stroke-opacity: 0.85 !important;
+  }
+
+  .seg-label-group {
+    display: inline !important;
+  }
+
+  .seg-label-bg {
+    fill: #ffffff !important;
+    fill-opacity: 1 !important;
+    stroke: #334155 !important;
+  }
+
+  .seg-label-text {
+    fill: #0f172a !important;
+  }
+
+  .vertex-dot {
+    fill: #ffffff !important;
+    stroke: #0f172a !important;
+  }
+
+  .solar-panel-frame {
+    fill: none !important;
+    stroke: #0f172a !important;
+  }
+
+  .solar-panel-body {
+    fill: none !important;
+    stroke: #64748b !important;
+  }
+
+  .solar-panel-cells,
+  .solar-panel-busbars,
+  .solar-panel-midbar,
+  .solar-panel-diamonds,
+  .solar-panel-sheen {
+    display: none !important;
+  }
+
+  .solar-panel-group.invalid .solar-panel-frame {
+    fill: none !important;
+    stroke: #dc2626 !important;
+    stroke-dasharray: 0.08 0.06 !important;
+  }
+
+  .solar-panel-group.invalid .solar-panel-body {
+    fill: none !important;
+    stroke: #dc2626 !important;
+  }
+}
