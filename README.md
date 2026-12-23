@@ -2,6 +2,8 @@
 
 A zero-build, client-side CAD web app for designing roof planes and optimizing solar panel layouts using vanilla HTML, CSS, and ES modules.
 
+**Live Demo:** https://kcsoft.github.io/solar-panels/
+
 ## Features
 
 - **Interactive Roof Editor**: Start from a triangle (min. 3 segments) and drag nodes with grid snapping, hover any edge midpoint to split (`+`), click rotated segment length labels (`m`) to set exact lengths, and view live triangle height (altitude) while dragging a 3-node roof.
