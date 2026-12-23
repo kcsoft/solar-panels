@@ -46,6 +46,15 @@
             <option value="0.5">0.50 m</option>
           </select>
         </div>
+
+        <div class="toolbar-divider"></div>
+
+        <div class="toolbar-group">
+          <select id="select-units" class="toolbar-select" title="Measurement unit system">
+            <option value="metric" selected>Metric (m)</option>
+            <option value="imperial">Imperial (ft/in)</option>
+          </select>
+        </div>
       </div>
 
       <div class="topbar-right">
@@ -166,9 +175,9 @@
 
         <!-- Inline Segment Length Editor Popover -->
         <div id="length-popover" class="length-popover hidden">
-          <label for="length-input">Segment Length (m)</label>
+          <label id="length-popover-label" for="length-input">Segment Length (m)</label>
           <div class="length-popover-row">
-            <input id="length-input" type="number" step="0.05" min="0.5" max="200" />
+            <input id="length-input" type="number" step="0.05" min="0.5" max="650" />
             <button id="length-apply" class="btn-primary btn-xs">Apply</button>
           </div>
         </div>
@@ -242,16 +251,16 @@
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="input-panel-w">Width (m)</label>
-              <input id="input-panel-w" type="number" step="0.001" min="0.2" max="5" value="1.134" />
+              <label id="label-panel-w" for="input-panel-w">Width (m)</label>
+              <input id="input-panel-w" type="number" step="0.001" min="0.2" max="200" value="1.134" />
             </div>
             <div class="field">
-              <label for="input-panel-h">Height (m)</label>
-              <input id="input-panel-h" type="number" step="0.001" min="0.2" max="5" value="1.722" />
+              <label id="label-panel-h" for="input-panel-h">Height (m)</label>
+              <input id="input-panel-h" type="number" step="0.001" min="0.2" max="200" value="1.722" />
             </div>
             <div class="field">
-              <label for="input-panel-gap">Panel Gap (m)</label>
-              <input id="input-panel-gap" type="number" step="0.005" min="0" max="1" value="0.02" />
+              <label id="label-panel-gap" for="input-panel-gap">Panel Gap (m)</label>
+              <input id="input-panel-gap" type="number" step="0.005" min="0" max="40" value="0.02" />
             </div>
             <div class="field">
               <label for="input-panel-watt">Wattage (Wp)</label>
@@ -322,7 +331,7 @@
           </div>
           <div class="field">
             <div class="label-row">
-              <label for="input-setback">Edge Setback / Margin (m)</label>
+              <label id="label-setback" for="input-setback">Edge Setback / Margin (m)</label>
               <span class="value-pill" id="setback-display">0.30 m</span>
             </div>
             <input id="input-setback" type="range" min="0" max="1.5" step="0.05" value="0.3" />

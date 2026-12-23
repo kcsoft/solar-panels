@@ -26,6 +26,7 @@ export function createDefaultState() {
     editor: {
       gridSnap: true,
       gridStep: 0.1,
+      units: 'metric', // 'metric' | 'imperial'
     },
     lastAlgoInfo: 'Ready',
   };
@@ -141,6 +142,7 @@ class Store {
     return JSON.stringify(
       {
         version: 1,
+        units: this.state.editor.units,
         roof: this.state.roof,
         setback: this.state.setback,
         panelConfig: this.state.panelConfig,
@@ -172,6 +174,9 @@ class Store {
       base.roof = data.roof.map((p) => ({ x: Number(p.x), y: Number(p.y) }));
       if (typeof data.setback === 'number') base.setback = data.setback;
       if (data.panelConfig) base.panelConfig = { ...base.panelConfig, ...data.panelConfig };
+      if (data.units === 'imperial' || data.units === 'metric') {
+        base.editor.units = data.units;
+      }
       if (Array.isArray(data.panels)) {
         base.panels = data.panels.map((p) => ({ ...p, angle: 0 }));
       }

@@ -13,6 +13,13 @@ import {
   panelsOverlap,
   rotatePoint,
 } from './geometry.js';
+import {
+  FT_TO_M,
+  isImperial,
+  formatLength,
+  metersToRoofInput,
+  roofInputToMeters,
+} from './units.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -46,6 +53,7 @@ export class CanvasController {
 
     // Inline segment length popover
     this.lengthPopover = document.getElementById('length-popover');
+    this.lengthPopoverLabel = document.getElementById('length-popover-label');
     this.lengthInput = document.getElementById('length-input');
     this.lengthApplyBtn = document.getElementById('length-apply');
     this.editingSegmentIndex = null;
@@ -206,25 +214,42 @@ export class CanvasController {
     const minY = this.view.cy - worldH * 0.5;
     const maxY = this.view.cy + worldH * 0.5;
 
-    // Choose adaptive grid spacing
-    let minorStep = 0.5;
-    let majorStep = 1.0;
-    if (this.view.ppm < 26) {
-      minorStep = 1.0;
-      majorStep = 5.0;
-    } else if (this.view.ppm > 110) {
-      minorStep = 0.25;
+    // Choose adaptive grid spacing (in meters, aligned to m or ft)
+    const imp = isImperial(this.store.state.editor.units);
+    let minorStep, majorStep;
+    if (imp) {
+      if (this.view.ppm < 26) {
+        minorStep = 5 * FT_TO_M;
+        majorStep = 10 * FT_TO_M;
+      } else if (this.view.ppm > 110) {
+        minorStep = 0.5 * FT_TO_M;
+        majorStep = 1 * FT_TO_M;
+      } else {
+        minorStep = 1 * FT_TO_M;
+        majorStep = 5 * FT_TO_M;
+      }
+    } else {
+      minorStep = 0.5;
       majorStep = 1.0;
+      if (this.view.ppm < 26) {
+        minorStep = 1.0;
+        majorStep = 5.0;
+      } else if (this.view.ppm > 110) {
+        minorStep = 0.25;
+        majorStep = 1.0;
+      }
     }
 
     const strokeW = this.pxToWorld(1);
     const frag = document.createDocumentFragment();
+    const majorRatio = Math.round(majorStep / minorStep);
 
-    const startX = Math.floor(minX / minorStep) * minorStep;
-    for (let x = startX; x <= maxX; x += minorStep) {
-      const rx = Math.round(x * 1000) / 1000;
-      const isAxis = Math.abs(rx) < 1e-4;
-      const isMajor = Math.abs(rx % majorStep) < 1e-3 || Math.abs(Math.abs(rx % majorStep) - majorStep) < 1e-3;
+    const startIdxX = Math.floor(minX / minorStep);
+    const endIdxX = Math.ceil(maxX / minorStep);
+    for (let idx = startIdxX; idx <= endIdxX; idx++) {
+      const rx = idx * minorStep;
+      const isAxis = idx === 0;
+      const isMajor = idx % majorRatio === 0;
       const cls = isAxis ? 'grid-axis' : isMajor ? 'grid-line-major' : 'grid-line-minor';
       frag.appendChild(
         svgEl('line', {
@@ -235,11 +260,12 @@ export class CanvasController {
       );
     }
 
-    const startY = Math.floor(minY / minorStep) * minorStep;
-    for (let y = startY; y <= maxY; y += minorStep) {
-      const ry = Math.round(y * 1000) / 1000;
-      const isAxis = Math.abs(ry) < 1e-4;
-      const isMajor = Math.abs(ry % majorStep) < 1e-3 || Math.abs(Math.abs(ry % majorStep) - majorStep) < 1e-3;
+    const startIdxY = Math.floor(minY / minorStep);
+    const endIdxY = Math.ceil(maxY / minorStep);
+    for (let idx = startIdxY; idx <= endIdxY; idx++) {
+      const ry = idx * minorStep;
+      const isAxis = idx === 0;
+      const isMajor = idx % majorRatio === 0;
       const cls = isAxis ? 'grid-axis' : isMajor ? 'grid-line-major' : 'grid-line-minor';
       frag.appendChild(
         svgEl('line', {
@@ -581,7 +607,7 @@ export class CanvasController {
     // Height label pill at midpoint of P-H
     const mx = (P.x + H.x) * 0.5;
     const my = (P.y + H.y) * 0.5;
-    const textStr = `h = ${heightVal.toFixed(2)} m`;
+    const textStr = `h = ${formatLength(heightVal, this.store.state.editor.units)}`;
     const fontSize = this.pxToWorld(11.5);
     const pillW = this.pxToWorld(textStr.length * 7.2 + 16);
     const pillH = this.pxToWorld(21);
@@ -653,7 +679,7 @@ export class CanvasController {
       // Segment length label (offset slightly outward from edge midpoint)
       const lx = midX + nx * labelOffset;
       const ly = midY + ny * labelOffset;
-      const textStr = `${len.toFixed(2)} m`;
+      const textStr = formatLength(len, this.store.state.editor.units);
       const pillW = this.pxToWorld(textStr.length * 7.2) + pillPadX * 2;
 
       const labelGroup = svgEl('g', {
@@ -805,14 +831,19 @@ export class CanvasController {
 
   openLengthPopover(edgeIndex, wx, wy, currentLen) {
     this.editingSegmentIndex = edgeIndex;
+    const units = this.store.state.editor.units;
+    const imp = isImperial(units);
     const screen = this.worldToScreen(wx, wy);
     const { w, h } = this.getStageSize();
     const left = Math.max(12, Math.min(w - 200, screen.x - 90));
     const top = Math.max(12, Math.min(h - 90, screen.y + 14));
 
+    if (this.lengthPopoverLabel) {
+      this.lengthPopoverLabel.textContent = imp ? 'Segment Length (ft)' : 'Segment Length (m)';
+    }
     this.lengthPopover.style.left = `${left}px`;
     this.lengthPopover.style.top = `${top}px`;
-    this.lengthInput.value = currentLen.toFixed(2);
+    this.lengthInput.value = metersToRoofInput(currentLen, units).toFixed(2);
     this.lengthPopover.classList.remove('hidden');
     this.lengthInput.focus();
     this.lengthInput.select();
@@ -825,9 +856,12 @@ export class CanvasController {
 
   applySegmentLength() {
     if (this.editingSegmentIndex === null) return;
-    const newLen = parseFloat(this.lengthInput.value);
+    const units = this.store.state.editor.units;
+    const rawVal = parseFloat(this.lengthInput.value);
+    const newLen = roofInputToMeters(rawVal, units);
     if (!Number.isFinite(newLen) || newLen < 0.5 || newLen > 200) {
-      this.hooks.onToast?.('Length must be between 0.5m and 200m');
+      const rangeMsg = isImperial(units) ? '1.7 ft and 650 ft' : '0.5 m and 200 m';
+      this.hooks.onToast?.(`Length must be between ${rangeMsg}`);
       return;
     }
 
@@ -1030,7 +1064,11 @@ export class CanvasController {
     this.svg.addEventListener('pointermove', (e) => {
       const worldPt = this.screenToWorld(e.clientX, e.clientY);
       if (this.hudCoords) {
-        this.hudCoords.textContent = `X: ${worldPt.x.toFixed(2)}m   Y: ${worldPt.y.toFixed(2)}m`;
+        const units = this.store.state.editor.units;
+        const suffix = isImperial(units) ? 'ft' : 'm';
+        const dx = metersToRoofInput(worldPt.x, units).toFixed(2);
+        const dy = metersToRoofInput(worldPt.y, units).toFixed(2);
+        this.hudCoords.textContent = `X: ${dx}${suffix}   Y: ${dy}${suffix}`;
       }
 
       if (!this.drag) return;
